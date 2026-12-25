@@ -29,8 +29,8 @@ An event-based model (EBM) estimates the order in which biomarkers become abnorm
 
 All from `06_collate_everything`. "Within one" means the predicted stage is at most one away from the reference.
 
-- **Synthetic data, 11 biomarkers, one event order:** the MLP is within one stage for over 99% of test subjects in all three set-ups. Exact accuracy differs between the two saved runs: 72-83% for the MLP against 69-89% for the EBM in the first, and about 73% against 63-67% in the later one.
-- **Harder synthetic data:** exact MLP accuracy falls from 73% to 56% when the data mixes 100 event orders, and to 40% when the noise scale rises from 0.2 to 0.5.
+- **Synthetic data, 11 biomarkers, one event order:** the MLP is within one stage for over 99% of test subjects in all three set-ups. Exact accuracy differs between the two saved runs: 72-83% for the MLP against 69-89% for the EBM in the first, and about 73% against 63-67% in the later one, which only covers the first set-up (random gradients, evenly spaced onsets).
+- **Harder synthetic data:** exact MLP accuracy falls from 73% to 56% when the data mixes 100 event orders, each with its own gradients, and to 40% when the noise scale rises from 0.2 to 0.5.
 - **ADNI, 11 biomarkers:** averaged predictions from MLPs given the biomarker directions are within one of the EBM's stage for 44-64% of rows. With random gradients this drops to 9-11%, below the 26% noted for pure guessing.
 - **Link to diagnosis:** Spearman correlation is 0.50-0.52 for the direction-informed MLPs, 0.18-0.43 with random gradients and 0.49 for the EBM.
 - **ADNI, 125 features:** this did not work well. The MLPs almost never matched the EBM's stage, and their correlation with diagnosis was 0.33-0.35, against 0.54 for the EBM.
